@@ -1,0 +1,23 @@
+name: verify-lockfile
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify actions lockfile
+        # https://github.com/github/gh-actions-lock/blob/main/verify/README.md
+        uses: github/gh-actions-lock@verify/v0.5.1
