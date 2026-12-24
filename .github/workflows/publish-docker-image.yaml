@@ -39,7 +39,7 @@ jobs:
         # https://github.com/sigstore/cosign-installer
         uses: sigstore/cosign-installer@v4.1.4
         with:
-          cosign-release: 'v3.1.6'
+          cosign-release: 'v3.1.7'
 
       - name: Check cosign install
         run: cosign version
